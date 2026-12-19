@@ -33,7 +33,20 @@ function Register() {
 
     try {
       const response = await API.post("/auth/register", form);
-      const { token, user } = response.data;
+      const { token, user } = response.data || {};
+
+      if (
+        typeof token !== "string" ||
+        !token.trim() ||
+        !user ||
+        typeof user !== "object" ||
+        Array.isArray(user) ||
+        !["restaurant", "ngo"].includes(user.role) ||
+        user.role !== form.role
+      ) {
+        setError("The server returned an invalid registration response. Please try again.");
+        return;
+      }
 
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));

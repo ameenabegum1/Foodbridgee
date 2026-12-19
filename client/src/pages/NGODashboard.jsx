@@ -7,11 +7,31 @@ import {
   MapPin,
   Calendar,
   Package,
+  Home,
   LogOut,
   RefreshCw
 } from "lucide-react";
 import API from "../services/api";
 import "../App.css";
+import "./NGODashboardSidebar.css";
+
+const toLocalDateString = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+const getTimezoneOffsetForDate = (dateString) => {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, month - 1, day).getTimezoneOffset();
+};
+
+const getTomorrowLocalDate = () => {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  return toLocalDateString(date);
+};
 
 function NGODashboard() {
   const navigate = useNavigate();
@@ -20,6 +40,7 @@ function NGODashboard() {
 
   const [donations, setDonations] = useState([]);
   const [pickupDates, setPickupDates] = useState({});
+  const [minimumPickupDate] = useState(getTomorrowLocalDate);
   const [loading, setLoading] = useState(true);
   const [reservingId, setReservingId] = useState("");
   const [error, setError] = useState("");
@@ -67,7 +88,8 @@ function NGODashboard() {
 
     try {
       await API.post(`/reservations/${donationId}`, {
-        pickupDate
+        pickupDate,
+        pickupTimezoneOffsetMinutes: getTimezoneOffsetForDate(pickupDate)
       });
 
       setMessage("Food donation reserved successfully!");
@@ -95,23 +117,49 @@ function NGODashboard() {
   );
 
   return (
-    <div className="ngo-dashboard">
-
-      <header className="dashboard-header">
-        <Link to="/" className="dashboard-logo">
-          <Heart size={27} />
-          FoodBridge
+    <div className="ngo-dashboard ngo-dashboard-shell">
+      <aside className="ngo-sidebar" aria-label="NGO dashboard navigation">
+        <Link to="/" className="ngo-sidebar-brand">
+          <span className="ngo-sidebar-brand-icon"><Heart size={21} /></span>
+          <span>
+            FoodBridge
+            <small>NGO Portal</small>
+          </span>
         </Link>
 
-        <div className="dashboard-user">
-          <span>Welcome, {user.name || "NGO"}!</span>
-          <button className="logout-btn" onClick={handleLogout}>
-            <LogOut size={17} /> Logout
+        <span className="ngo-sidebar-label">WORKSPACE</span>
+        <nav className="ngo-sidebar-nav">
+          <a className="active" href="#ngo-overview">
+            <Home size={18} />
+            Overview
+          </a>
+          <a href="#available-food">
+            <Package size={18} />
+            Available Food
+          </a>
+        </nav>
+
+        <div className="ngo-sidebar-footer">
+          <div className="ngo-sidebar-note">
+            <Heart size={18} />
+            <p>Thank you for helping good food reach the people who need it.</p>
+          </div>
+          <button className="ngo-sidebar-logout" onClick={handleLogout}>
+            <LogOut size={18} />
+            Log out
           </button>
         </div>
-      </header>
+      </aside>
 
-      <main className="ngo-main">
+      <div className="ngo-dashboard-content">
+        <header className="ngo-topbar">
+          <div>
+            <span>NGO DASHBOARD</span>
+            <h2>Welcome, {user.name || "NGO"}!</h2>
+          </div>
+        </header>
+
+        <main className="ngo-main" id="ngo-overview">
 
         <section className="ngo-welcome">
           <div>
@@ -146,7 +194,7 @@ function NGODashboard() {
           </div>
         </section>
 
-        <section className="donations-section">
+        <section className="donations-section" id="available-food">
           <div className="donations-heading">
             <div>
               <h2>Available Food</h2>
@@ -226,7 +274,7 @@ function NGODashboard() {
                   <input
                     className="pickup-date-input"
                     type="date"
-                    min={new Date().toISOString().split("T")[0]}
+                    min={minimumPickupDate}
                     value={pickupDates[donation._id] || ""}
                     onChange={(e) =>
                       setPickupDates({
@@ -251,7 +299,8 @@ function NGODashboard() {
           )}
         </section>
 
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

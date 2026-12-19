@@ -1,0 +1,699 @@
+.ngo-dashboard {
+  min-height: 100vh;
+  background: #f5f8f3;
+}
+
+.ngo-header {
+  display: flex;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px max(6vw, calc((100vw - 1260px) / 2));
+  border-bottom: 1px solid #e4ebe4;
+  background: white;
+}
+
+.ngo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #20583b;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.ngo-brand svg {
+  color: #338456;
+}
+
+.ngo-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ngo-greeting {
+  color: #53675a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ngo-logout,
+.ngo-refresh {
+  display: inline-flex;
+  min-height: 37px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #dce6dc;
+  border-radius: 8px;
+  background: white;
+  color: #287449;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.ngo-logout:hover,
+.ngo-refresh:hover:not(:disabled) {
+  background: #f4f8f2;
+}
+
+.ngo-main {
+  width: min(100% - 40px, 1180px);
+  margin: 0 auto;
+  padding: 35px 0 72px;
+}
+
+.ngo-welcome {
+  display: flex;
+  min-height: 178px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px 36px;
+  border: 1px solid #dcebdd;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(196, 224, 194, 0.75), transparent 34%),
+    linear-gradient(110deg, #eaf4e8, #f3f8f0);
+}
+
+.ngo-eyebrow {
+  color: #338456;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.ngo-welcome h1 {
+  margin: 10px 0 8px;
+  color: #173c2a;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(29px, 4vw, 39px);
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.ngo-welcome p {
+  max-width: 610px;
+  margin: 0;
+  color: #718076;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ngo-welcome-mark {
+  display: grid;
+  width: 65px;
+  height: 65px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #338456;
+}
+
+.ngo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+
+.ngo-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #e4ebe4;
+  border-radius: 12px;
+  background: white;
+}
+
+.ngo-stat-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  background: #e8f2e9;
+  color: #338456;
+}
+
+.ngo-stat-card h2 {
+  margin: 0 0 4px;
+  color: #1d3628;
+  font-size: 20px;
+}
+
+.ngo-stat-card p {
+  margin: 0;
+  color: #718076;
+  font-size: 10px;
+}
+
+.ngo-content-panel {
+  padding: 0 23px 24px;
+  border: 1px solid #e4ebe4;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 26px rgba(30, 66, 43, 0.035);
+}
+
+.ngo-tabs {
+  display: flex;
+  gap: 23px;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.ngo-tabs button {
+  position: relative;
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: #718076;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ngo-tabs button.is-active {
+  color: #287449;
+}
+
+.ngo-tabs button.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: #338456;
+  content: "";
+}
+
+.ngo-tab-count {
+  display: grid;
+  min-width: 19px;
+  height: 19px;
+  place-items: center;
+  border-radius: 999px;
+  background: #e8f2e9;
+  color: #287449;
+  font-size: 9px;
+}
+
+.ngo-listings,
+.ngo-reservations {
+  padding-top: 21px;
+}
+
+.ngo-listings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.ngo-listings-heading h2 {
+  margin: 6px 0 4px;
+  color: #1d3628;
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+
+.ngo-listings-heading p {
+  margin: 0;
+  color: #718076;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ngo-refresh:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ngo-filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(150px, 0.35fr) minmax(130px, 0.3fr);
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.ngo-search,
+.ngo-filter-select {
+  display: flex;
+  min-width: 0;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid #e1e9e2;
+  border-radius: 8px;
+  color: #6a8b72;
+}
+
+.ngo-search:focus-within,
+.ngo-filter-select:focus-within {
+  border-color: #338456;
+  box-shadow: 0 0 0 3px rgba(51, 132, 86, 0.08);
+}
+
+.ngo-search input,
+.ngo-filter-select select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1d3628;
+  font-size: 10px;
+}
+
+.ngo-search input::placeholder {
+  color: #9aa79d;
+}
+
+.ngo-filter-select select {
+  cursor: pointer;
+}
+
+.ngo-donation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ngo-donation-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e4ebe4;
+  border-radius: 11px;
+  background: #fff;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.ngo-donation-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(30, 66, 43, 0.075);
+}
+
+.ngo-donation-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #6a9471;
+}
+
+.ngo-food-category {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #eff6ed;
+  color: #287449;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ngo-donation-card h3 {
+  margin: 0 0 7px;
+  color: #1d3628;
+  font-size: 15px;
+}
+
+.ngo-food-description {
+  min-height: 34px;
+  margin: 0 0 12px;
+  color: #718076;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.ngo-donation-details {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid #edf1ed;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.ngo-donation-details p {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  color: #64746a;
+  font-size: 9px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ngo-donation-details svg {
+  flex: 0 0 auto;
+  color: #6a9471;
+}
+
+.ngo-pickup-label {
+  display: block;
+  margin: 13px 0 6px;
+  color: #42584a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ngo-pickup-date {
+  width: 100%;
+  min-height: 39px;
+  padding: 0 9px;
+  border: 1px solid #dce6dc;
+  border-radius: 7px;
+  background: white;
+  color: #1d3628;
+  font-size: 10px;
+}
+
+.ngo-pickup-date:focus {
+  border-color: #338456;
+  outline: 3px solid rgba(51, 132, 86, 0.1);
+}
+
+.ngo-dashboard .reserve-btn {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 9px;
+  font-size: 10px;
+}
+
+.ngo-dashboard .reserve-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ngo-empty-state {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  border: 1px dashed #dce6dc;
+  border-radius: 11px;
+  color: #718076;
+  text-align: center;
+}
+
+.ngo-empty-state svg {
+  margin-bottom: 7px;
+  color: #6a9471;
+}
+
+.ngo-empty-state h3 {
+  margin: 5px 0;
+  color: #1d3628;
+  font-size: 14px;
+}
+
+.ngo-empty-state p {
+  margin: 4px 0 0;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ngo-reservation-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ngo-reservation-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 0.65fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e4ebe4;
+  border-radius: 11px;
+}
+
+.ngo-reservation-main {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.ngo-reservation-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  background: #e8f2e9;
+  color: #338456;
+}
+
+.ngo-reservation-status {
+  display: inline-flex;
+  margin-bottom: 5px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #fff3da;
+  color: #946200;
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.ngo-reservation-status.collected {
+  background: #edf5ed;
+  color: #287449;
+}
+
+.ngo-reservation-status.cancelled {
+  background: #fff1ef;
+  color: #a63d34;
+}
+
+.ngo-reservation-main h3 {
+  margin: 0 0 4px;
+  color: #1d3628;
+  font-size: 12px;
+}
+
+.ngo-reservation-main p {
+  margin: 0;
+  color: #718076;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.ngo-reservation-meta {
+  display: grid;
+  gap: 8px;
+}
+
+.ngo-reservation-meta span {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #64746a;
+  font-size: 9px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ngo-reservation-meta svg {
+  flex: 0 0 auto;
+  color: #6a9471;
+}
+
+.mark-collected-btn {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #d6e5d6;
+  border-radius: 7px;
+  background: #f4f8f2;
+  color: #287449;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mark-collected-btn:hover:not(:disabled) {
+  background: #e8f2e9;
+}
+
+.mark-collected-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.is-spinning {
+  animation: ngo-spin 1s linear infinite;
+}
+
+@keyframes ngo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 980px) {
+  .ngo-donation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ngo-reservation-card {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mark-collected-btn {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 650px) {
+  .ngo-header {
+    padding: 12px 5%;
+  }
+
+  .ngo-brand {
+    font-size: 19px;
+  }
+
+  .ngo-header-right {
+    gap: 9px;
+  }
+
+  .ngo-greeting {
+    display: none;
+  }
+
+  .ngo-logout {
+    min-height: 34px;
+    padding: 0 9px;
+  }
+
+  .ngo-main {
+    width: calc(100% - 28px);
+    padding-top: 22px;
+  }
+
+  .ngo-welcome {
+    min-height: 160px;
+    padding: 24px 21px;
+  }
+
+  .ngo-welcome-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .ngo-welcome-mark svg {
+    width: 25px;
+  }
+
+  .ngo-stats {
+    gap: 8px;
+    margin: 13px 0 18px;
+  }
+
+  .ngo-stat-card {
+    gap: 8px;
+    padding: 12px 9px;
+  }
+
+  .ngo-stat-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .ngo-stat-card h2 {
+    font-size: 17px;
+  }
+
+  .ngo-stat-card p {
+    font-size: 9px;
+  }
+
+  .ngo-content-panel {
+    padding: 0 14px 16px;
+  }
+
+  .ngo-tabs {
+    gap: 16px;
+  }
+
+  .ngo-tabs button {
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .ngo-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ngo-search {
+    grid-column: 1 / -1;
+  }
+
+  .ngo-donation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ngo-food-description {
+    min-height: 0;
+  }
+
+  .ngo-reservation-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mark-collected-btn {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 380px) {
+  .ngo-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ngo-stat-card {
+    padding: 11px 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-spinning {
+    animation: none;
+  }
+}

@@ -15,6 +15,13 @@ const generateToken = (userId, role) => {
 // REGISTER USER
 const registerUser = async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid request body"
+      });
+    }
+
     const { name, email, password, role, phone, address } = req.body;
 
     // Validate required fields
@@ -76,7 +83,7 @@ const registerUser = async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Registration error:", error.message);
+    console.error("Registration error:", error.name || "UnknownError");
 
     return res.status(500).json({
       success: false,
@@ -88,6 +95,13 @@ const registerUser = async (req, res) => {
 // LOGIN USER
 const loginUser = async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and password are required"
+      });
+    }
+
     const { email, password } = req.body;
 
     if (!email || !password) {
@@ -133,7 +147,7 @@ const loginUser = async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Login error:", error.message);
+    console.error("Login error:", error.name || "UnknownError");
 
     return res.status(500).json({
       success: false,

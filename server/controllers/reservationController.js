@@ -2,12 +2,66 @@
 const FoodDonation = require("../models/FoodDonation");
 const Reservation = require("../models/Reservation");
 
+const parsePickupDate = (dateString, timezoneOffsetMinutes) => {
+  if (
+    typeof dateString !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(dateString)
+  ) {
+    return null;
+  }
+
+  const [year, month, day] = dateString.split("-").map(Number);
+  const utcMidnight = Date.UTC(year, month - 1, day);
+  const parsedDate = new Date(utcMidnight);
+
+  if (
+    parsedDate.getUTCFullYear() !== year ||
+    parsedDate.getUTCMonth() !== month - 1 ||
+    parsedDate.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  return new Date(
+    utcMidnight + timezoneOffsetMinutes * 60 * 1000
+  );
+};
+
+const getCalendarDateAtOffset = (date, timezoneOffsetMinutes) => {
+  const shifted = new Date(
+    date.getTime() - timezoneOffsetMinutes * 60 * 1000
+  );
+  return shifted.toISOString().slice(0, 10);
+};
+
 // RESERVE FOOD
 const createReservation = async (req, res) => {
   try {
-    const { pickupDate } = req.body;
+    const { pickupDate, pickupTimezoneOffsetMinutes } = req.body;
+    const timezoneOffsetMinutes =
+      pickupTimezoneOffsetMinutes === undefined
+        ? 0
+        : pickupTimezoneOffsetMinutes;
 
-    if (!pickupDate || new Date(pickupDate) <= new Date()) {
+    if (
+      !Number.isInteger(timezoneOffsetMinutes) ||
+      timezoneOffsetMinutes < -840 ||
+      timezoneOffsetMinutes > 840
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Pickup timezone offset must be an integer between -840 and 840 minutes"
+      });
+    }
+
+    const pickupDateInstant = parsePickupDate(
+      pickupDate,
+      timezoneOffsetMinutes
+    );
+    if (
+      !pickupDateInstant ||
+      pickupDate <= getCalendarDateAtOffset(new Date(), timezoneOffsetMinutes)
+    ) {
       return res.status(400).json({
         success: false,
         message: "Please provide a valid future pickup date"
@@ -33,7 +87,10 @@ const createReservation = async (req, res) => {
       });
     }
 
-    if (new Date(pickupDate) > donation.expiryDate) {
+    if (
+      pickupDate >
+      getCalendarDateAtOffset(donation.expiryDate, timezoneOffsetMinutes)
+    ) {
       await FoodDonation.findByIdAndUpdate(donation._id, {
         status: "available"
       });
@@ -49,7 +106,7 @@ const createReservation = async (req, res) => {
         donation: donation._id,
         ngo: req.user.id,
         quantity: donation.quantity,
-        pickupDate,
+        pickupDate: pickupDateInstant,
         status: "confirmed"
       });
 

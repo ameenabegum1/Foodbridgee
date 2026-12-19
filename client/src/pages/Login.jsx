@@ -29,17 +29,27 @@ function Login() {
 
     try {
       const response = await API.post("/auth/login", form);
-      const { token, user } = response.data;
+      const { token, user } = response.data || {};
+
+      if (
+        typeof token !== "string" ||
+        !token.trim() ||
+        !user ||
+        typeof user !== "object" ||
+        Array.isArray(user) ||
+        !["restaurant", "ngo"].includes(user.role)
+      ) {
+        setError("The server returned an invalid login response. Please try again.");
+        return;
+      }
 
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
 
       if (user.role === "restaurant") {
         navigate("/restaurant-dashboard");
-      } else if (user.role === "ngo") {
-        navigate("/ngo-dashboard");
       } else {
-        setError("Unknown account role.");
+        navigate("/ngo-dashboard");
       }
     } catch (err) {
       setError(

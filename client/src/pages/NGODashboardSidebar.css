@@ -1,0 +1,233 @@
+.ngo-dashboard-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f8f3;
+}
+
+.ngo-dashboard-shell .ngo-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  width: 250px;
+  height: 100vh;
+  flex: 0 0 250px;
+  flex-direction: column;
+  padding: 27px 17px 18px;
+  background: #123b2b;
+  color: #fff;
+}
+
+.ngo-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 5px 37px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ngo-sidebar-brand-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #d3e99b;
+  color: #164b36;
+}
+
+.ngo-sidebar-brand small {
+  display: block;
+  margin-top: 3px;
+  color: #b6cabe;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ngo-sidebar-label {
+  padding: 0 10px;
+  color: #90ad9b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ngo-sidebar-nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.ngo-sidebar-nav a,
+.ngo-sidebar-logout {
+  display: flex;
+  min-height: 45px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #c1d1c6;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.ngo-sidebar-nav a:hover,
+.ngo-sidebar-nav a.active,
+.ngo-sidebar-logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.ngo-sidebar-nav a.active svg {
+  color: #d3e99b;
+}
+
+.ngo-sidebar-footer {
+  margin-top: auto;
+}
+
+.ngo-sidebar-note {
+  padding: 16px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  color: #d3e99b;
+}
+
+.ngo-sidebar-note p {
+  margin: 9px 0 0;
+  color: #bfd0c5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ngo-sidebar-logout {
+  width: 100%;
+  margin-top: 13px;
+}
+
+.ngo-dashboard-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.ngo-dashboard-shell .ngo-topbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  padding: 13px clamp(22px, 4vw, 56px);
+  border-bottom: 1px solid #e4ebe4;
+  background: #fff;
+}
+
+.ngo-topbar > div > span {
+  color: #338456;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.ngo-topbar h2 {
+  margin: 4px 0 0;
+  color: #1d3628;
+  font-size: 17px;
+}
+
+.ngo-dashboard-shell .ngo-main {
+  width: min(100% - 48px, 1260px);
+  max-width: none;
+  padding: 32px 0 60px;
+}
+
+@media (max-width: 760px) {
+  .ngo-dashboard-shell {
+    display: block;
+  }
+
+  .ngo-dashboard-shell .ngo-sidebar {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 12px 16px;
+  }
+
+  .ngo-sidebar-brand {
+    margin: 0 4px 12px;
+  }
+
+  .ngo-sidebar-label,
+  .ngo-sidebar-note {
+    display: none;
+  }
+
+  .ngo-sidebar-nav {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .ngo-sidebar-nav a,
+  .ngo-sidebar-logout {
+    min-height: 39px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .ngo-sidebar-footer {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    margin: 0;
+  }
+
+  .ngo-sidebar-logout {
+    width: auto;
+    margin: 0;
+  }
+
+  .ngo-dashboard-shell .ngo-topbar {
+    min-height: 62px;
+    padding: 10px 18px;
+  }
+
+  .ngo-dashboard-shell .ngo-main {
+    width: calc(100% - 28px);
+    padding-top: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ngo-sidebar-brand {
+    margin-bottom: 10px;
+  }
+
+  .ngo-sidebar-brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ngo-sidebar-nav a {
+    gap: 6px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .ngo-sidebar-nav a svg {
+    width: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ngo-sidebar-nav a,
+  .ngo-sidebar-logout {
+    transition: none;
+  }
+}

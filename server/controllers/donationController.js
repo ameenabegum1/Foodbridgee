@@ -1,10 +1,16 @@
 
 const FoodDonation = require("../models/FoodDonation");
-const Reservation = require("../models/Reservation");
 
 // CREATE FOOD DONATION
 const createDonation = async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid donation request body"
+      });
+    }
+
     const {
       foodName,
       description,
@@ -64,7 +70,13 @@ const createDonation = async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Create donation error:", error.message);
+    if (error.name === "ValidationError" || error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Donation data is invalid"
+      });
+    }
+    console.error("Create donation error:", error.name || "UnknownError");
     res.status(500).json({
       success: false,
       message: "Could not create donation"
@@ -121,6 +133,13 @@ const getMyDonations = async (req, res) => {
 // UPDATE DONATION
 const updateDonation = async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid donation update"
+      });
+    }
+
     const allowedFields = [
       "foodName",
       "description",
@@ -195,7 +214,13 @@ const updateDonation = async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Update donation error:", error.message);
+    if (error.name === "ValidationError" || error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Donation data is invalid"
+      });
+    }
+    console.error("Update donation error:", error.name || "UnknownError");
     res.status(500).json({
       success: false,
       message: "Could not update donation"
